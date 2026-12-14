@@ -1,0 +1,24 @@
+{
+  "name": "lecomigo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lê Comigo: jogo de leitura em voz alta, versão app",
+  "scripts": {
+    "montar-web": "python3 scripts/montar-web.py ../lecomigo/index.html web/index.html && python3 scripts/montar-sw.py web",
+    "sync": "cap sync",
+    "android": "cap open android",
+    "ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "^8.0.0",
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1"
+  }
+}

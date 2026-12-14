@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lê Comigo</string>
+    <string name="title_activity_main">Lê Comigo</string>
+    <string name="package_name">br.lecomigo.familia</string>
+    <string name="custom_url_scheme">br.lecomigo.familia</string>
+</resources>

@@ -1,0 +1,7 @@
+# Para publicar na Netlify: a pasta do site é "web".
+[build]
+  publish = "web"
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

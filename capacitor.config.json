@@ -1,0 +1,19 @@
+{
+  "appId": "br.lecomigo.familia",
+  "appName": "Lê Comigo",
+  "webDir": "web",
+  "backgroundColor": "#FAF6EE",
+  "android": {
+    "backgroundColor": "#FAF6EE"
+  },
+  "ios": {
+    "backgroundColor": "#FAF6EE",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover",
+      "style": "LIGHT"
+    }
+  }
+}
