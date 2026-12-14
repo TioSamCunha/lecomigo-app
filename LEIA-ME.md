@@ -23,7 +23,8 @@ No Chrome do Android o microfone ouve direto. No iPhone, o Safari às vezes ouve
 
 ## 2. App de Android (arquivo .apk)
 
-Se o arquivo **lecomigo.apk** já veio junto, pule para "Instalar no celular".
+O arquivo pronto fica aqui (abra no celular Android): https://github.com/TioSamCunha/lecomigo-app/releases/download/android/lecomigo.apk
+Ele é gerado de novo sozinho a cada mudança no projeto.
 
 **Gerar sem instalar nada (pelo GitHub):**
 1. Crie um repositório privado no GitHub e envie todo o conteúdo desta pasta.

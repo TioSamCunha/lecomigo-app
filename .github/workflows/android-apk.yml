@@ -1,11 +1,14 @@
 # Gera o arquivo de instalação do Android (APK) sem instalar nada no seu computador.
-# No GitHub: aba Actions > "Gerar app Android" > Run workflow. Ao terminar, baixe "lecomigo-android" no fim da página.
+# Roda sozinho a cada mudança. O arquivo fica em Releases > "App de Android":
+# https://github.com/TioSamCunha/lecomigo-app/releases/download/android/lecomigo.apk
 name: Gerar app Android
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths: ['web/**', 'android/**', 'package.json', 'package-lock.json', 'capacitor.config.json']
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -26,3 +29,10 @@ jobs:
         with:
           name: lecomigo-android
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publicar o arquivo em Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk lecomigo.apk
+          gh release view android >/dev/null 2>&1 || gh release create android --title "App de Android" --notes "Toque em lecomigo.apk, abaixo, no celular Android para baixar e instalar."
+          gh release upload android lecomigo.apk --clobber
