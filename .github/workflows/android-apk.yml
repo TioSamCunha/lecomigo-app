@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['web/**', 'android/**', 'package.json', 'package-lock.json', 'capacitor.config.json']
+    paths: ['web/**', 'android/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/android-apk.yml']
 permissions:
   contents: write
 jobs:
@@ -22,9 +22,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - run: npm ci
       - run: npx cap sync android
-      - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug --no-daemon
+      - name: Montar o arquivo
+        # o repositório de bibliotecas às vezes recusa por excesso de pedidos: tenta de novo
+        run: |
+          chmod +x android/gradlew && cd android
+          for n in 1 2 3 4; do ./gradlew assembleDebug --no-daemon && exit 0; echo "Tentativa $n falhou, esperando"; sleep $((n*60)); done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: lecomigo-android
